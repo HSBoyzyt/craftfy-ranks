@@ -1,0 +1,480 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Gaming theme colors using OKLCH */
+    --background: oklch(0.12 0.02 270);
+    --foreground: oklch(0.98 0.01 270);
+    --card: oklch(0.15 0.02 270);
+    --card-foreground: oklch(0.98 0.01 270);
+    --popover: oklch(0.15 0.02 270);
+    --popover-foreground: oklch(0.98 0.01 270);
+    --primary: oklch(0.65 0.25 290);
+    --primary-foreground: oklch(0.98 0.01 270);
+    --secondary: oklch(0.25 0.05 270);
+    --secondary-foreground: oklch(0.98 0.01 270);
+    --muted: oklch(0.25 0.03 270);
+    --muted-foreground: oklch(0.65 0.05 270);
+    --accent: oklch(0.55 0.25 250);
+    --accent-foreground: oklch(0.98 0.01 270);
+    --destructive: oklch(0.55 0.25 25);
+    --destructive-foreground: oklch(0.98 0.01 270);
+    --border: oklch(0.25 0.05 270);
+    --input: oklch(0.25 0.05 270);
+    --ring: oklch(0.65 0.25 290);
+    --radius: 0.5rem;
+
+    /* Neon accent colors */
+    --neon-purple: oklch(0.65 0.25 290);
+    --neon-blue: oklch(0.65 0.25 250);
+    --neon-pink: oklch(0.65 0.25 330);
+    --neon-cyan: oklch(0.75 0.15 210);
+  }
+
+  .dark {
+    --background: oklch(0.12 0.02 270);
+    --foreground: oklch(0.98 0.01 270);
+    --card: oklch(0.15 0.02 270);
+    --card-foreground: oklch(0.98 0.01 270);
+    --popover: oklch(0.15 0.02 270);
+    --popover-foreground: oklch(0.98 0.01 270);
+    --primary: oklch(0.65 0.25 290);
+    --primary-foreground: oklch(0.98 0.01 270);
+    --secondary: oklch(0.25 0.05 270);
+    --secondary-foreground: oklch(0.98 0.01 270);
+    --muted: oklch(0.25 0.03 270);
+    --muted-foreground: oklch(0.65 0.05 270);
+    --accent: oklch(0.55 0.25 250);
+    --accent-foreground: oklch(0.98 0.01 270);
+    --destructive: oklch(0.55 0.25 25);
+    --destructive-foreground: oklch(0.98 0.01 270);
+    --border: oklch(0.25 0.05 270);
+    --input: oklch(0.25 0.05 270);
+    --ring: oklch(0.65 0.25 290);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Gaming theme utilities */
+@layer utilities {
+  .text-neon-purple {
+    color: oklch(0.65 0.25 290);
+  }
+  .text-neon-blue {
+    color: oklch(0.65 0.25 250);
+  }
+  .text-neon-pink {
+    color: oklch(0.65 0.25 330);
+  }
+  .text-neon-cyan {
+    color: oklch(0.75 0.15 210);
+  }
+  .bg-neon-purple {
+    background-color: oklch(0.65 0.25 290);
+  }
+  .bg-neon-blue {
+    background-color: oklch(0.65 0.25 250);
+  }
+  .border-neon-purple {
+    border-color: oklch(0.65 0.25 290);
+  }
+  .border-neon-blue {
+    border-color: oklch(0.65 0.25 250);
+  }
+  
+  /* Enhanced shadow utilities */
+  .shadow-neon-purple {
+    box-shadow: 0 0 20px oklch(0.65 0.25 290 / 0.4);
+  }
+  .shadow-neon-purple-lg {
+    box-shadow: 0 0 30px oklch(0.65 0.25 290 / 0.5), 0 0 60px oklch(0.65 0.25 290 / 0.2);
+  }
+  .shadow-neon-purple-xl {
+    box-shadow: 0 0 40px oklch(0.65 0.25 290 / 0.6), 0 0 80px oklch(0.65 0.25 290 / 0.3);
+  }
+  .shadow-neon-purple-2xl {
+    box-shadow: 0 0 60px oklch(0.65 0.25 290 / 0.7), 0 0 120px oklch(0.65 0.25 290 / 0.4);
+  }
+  .shadow-neon-blue {
+    box-shadow: 0 0 20px oklch(0.65 0.25 250 / 0.4);
+  }
+  .shadow-neon-blue-lg {
+    box-shadow: 0 0 30px oklch(0.65 0.25 250 / 0.5), 0 0 60px oklch(0.65 0.25 250 / 0.2);
+  }
+  .shadow-neon-blue-xl {
+    box-shadow: 0 0 40px oklch(0.65 0.25 250 / 0.6), 0 0 80px oklch(0.65 0.25 250 / 0.3);
+  }
+  .shadow-neon-glow {
+    box-shadow: 0 0 15px oklch(0.65 0.25 290 / 0.3);
+  }
+  
+  .drop-shadow-glow {
+    filter: drop-shadow(0 0 10px oklch(0.65 0.25 290 / 0.5));
+  }
+  
+  /* Optimized animations with GPU acceleration */
+  .animate-glow-smooth {
+    animation: glowSmooth 3s ease-in-out infinite;
+    will-change: text-shadow;
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
+  
+  .animate-fade-in-up {
+    animation: fadeInUp 0.7s ease-out;
+    will-change: opacity, transform;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.7s ease-out;
+    will-change: opacity, transform;
+  }
+  
+  .animate-scale-in {
+    animation: scaleIn 0.5s ease-out;
+    will-change: opacity, transform;
+  }
+  
+  .animate-gradient-flow {
+    background-size: 200% 200%;
+    animation: gradientFlow 4s ease infinite;
+    will-change: background-position;
+  }
+  
+  .animate-gradient-rotate {
+    animation: gradientRotate 8s linear infinite;
+    will-change: transform;
+  }
+  
+  .animate-pulse-glow-smooth {
+    animation: pulseGlowSmooth 3s ease-in-out infinite;
+    will-change: box-shadow;
+  }
+  
+  .animate-pulse-glow-premium {
+    animation: pulseGlowPremium 2s ease-in-out infinite;
+    will-change: box-shadow;
+  }
+  
+  .animate-pulse-glow-ambient {
+    animation: pulseGlowAmbient 6s ease-in-out infinite;
+    will-change: opacity, transform;
+  }
+  
+  .animate-pulse-glow-ambient-delayed {
+    animation: pulseGlowAmbient 6s ease-in-out infinite 3s;
+    will-change: opacity, transform;
+  }
+  
+  .animate-pulse-glow-error {
+    animation: pulseGlowError 2s ease-in-out infinite;
+    will-change: box-shadow;
+  }
+  
+  .animate-pulse-subtle-smooth {
+    animation: pulseSubtleSmooth 2s ease-in-out infinite;
+    will-change: opacity, transform;
+  }
+  
+  .animate-bounce-smooth {
+    animation: bounceSmooth 2s ease-in-out infinite;
+    will-change: transform;
+  }
+  
+  .animate-bounce-smooth-slow {
+    animation: bounceSmooth 3s ease-in-out infinite;
+    will-change: transform;
+  }
+  
+  .animate-scroll-smooth {
+    animation: scrollSmooth 1.5s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+  
+  .animate-float-subtle {
+    animation: floatSubtle 4s ease-in-out infinite;
+    will-change: transform;
+  }
+  
+  .animate-float-badge {
+    animation: floatBadge 3s ease-in-out infinite;
+    will-change: transform;
+  }
+  
+  .animate-check-entrance {
+    animation: checkEntrance 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    will-change: opacity, transform;
+  }
+  
+  .animate-ping-slow {
+    animation: pingSlow 3s cubic-bezier(0, 0, 0.2, 1) infinite;
+    will-change: transform, opacity;
+  }
+  
+  .animate-subtle-zoom {
+    animation: subtleZoom 20s ease-in-out infinite;
+    will-change: transform;
+  }
+}
+
+/* Optimized keyframe animations */
+@keyframes glowSmooth {
+  0%, 100% {
+    text-shadow: 0 0 20px oklch(0.65 0.25 290 / 0.5),
+                 0 0 40px oklch(0.65 0.25 290 / 0.3);
+  }
+  50% {
+    text-shadow: 0 0 30px oklch(0.65 0.25 290 / 0.7),
+                 0 0 60px oklch(0.65 0.25 290 / 0.5);
+  }
+}
+
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes gradientRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulseGlowSmooth {
+  0%, 100% {
+    box-shadow: 0 0 20px oklch(0.65 0.25 290 / 0.3),
+                0 0 40px oklch(0.65 0.25 290 / 0.2);
+  }
+  50% {
+    box-shadow: 0 0 40px oklch(0.65 0.25 290 / 0.5),
+                0 0 80px oklch(0.65 0.25 290 / 0.3);
+  }
+}
+
+@keyframes pulseGlowPremium {
+  0%, 100% {
+    box-shadow: 0 0 30px oklch(0.65 0.25 290 / 0.5),
+                0 0 60px oklch(0.65 0.25 290 / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 50px oklch(0.65 0.25 290 / 0.7),
+                0 0 100px oklch(0.65 0.25 290 / 0.5);
+  }
+}
+
+@keyframes pulseGlowAmbient {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.25;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes pulseGlowError {
+  0%, 100% {
+    box-shadow: 0 0 20px oklch(0.55 0.25 25 / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px oklch(0.55 0.25 25 / 0.5);
+  }
+}
+
+@keyframes pulseSubtleSmooth {
+  0%, 100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bounceSmooth {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes scrollSmooth {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+@keyframes floatSubtle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes floatBadge {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes checkEntrance {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(-180deg);
+  }
+  60% {
+    transform: scale(1.15) rotate(10deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes pingSlow {
+  75%, 100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+@keyframes subtleZoom {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+/* Scrollbar styling */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: oklch(0.65 0.25 290 / 0.5);
+  border-radius: 3px;
+  transition: background 0.3s ease;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.65 0.25 290 / 0.7);
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom focus styles for gaming theme */
+*:focus-visible {
+  outline: 2px solid oklch(0.65 0.25 290);
+  outline-offset: 2px;
+  transition: outline 0.2s ease;
+}
+
+/* GPU acceleration for interactive elements */
+button, a, [role="button"] {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
